@@ -80,6 +80,32 @@
         </properties>
     </rule>
 
+    <!-- 0xC017S - Nomenclatura lingüística para sinónimos en español -->
+    <rule name="SpanishLinguisticNaming"
+          language="java"
+          message="[0xC017S] El nombre del método no coincide con su tipo de retorno (prefijos españoles)"
+          class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
+        <description>
+            Verifica que los métodos con prefijos en español tengan tipos de retorno coherentes.
+            - obtiene/trae/recupera/dame: no deben ser void.
+            - cambia/modifica/asigna/establece/pon: deben ser void.
+        </description>
+        <priority>3</priority>
+        <properties>
+            <property name="xpath">
+                <value>
+<![CDATA[
+//MethodDeclaration[
+  ((starts-with(@Name, 'obtiene') or starts-with(@Name, 'trae') or starts-with(@Name, 'recupera') or starts-with(@Name, 'dame')) and @Void='true')
+  or
+  ((starts-with(@Name, 'cambia') or starts-with(@Name, 'modifica') or starts-with(@Name, 'asigna') or starts-with(@Name, 'establece') or starts-with(@Name, 'pon')) and @Void='false')
+]
+]]>
+                </value>
+            </property>
+        </properties>
+    </rule>
+
     <!-- ========================================= -->
     <!-- Serie 0x2 - Diseño de Clases (cont.)     -->
     <!-- Serie 0x5 - Complejidad                  -->
@@ -326,18 +352,26 @@
     <!-- 0x0031 - Getters/Setters no pueden usarse para lógica -->
     <rule name="NoBusinessLogicInGettersSetters"
           language="java"
-          message="[0x0031] Los métodos get/set no pueden usarse para la lógica del problema"
+          message="[0x0031] Los métodos get/set (y sus sinónimos en español como obtiene/cambia) no pueden usarse para la lógica del problema"
           class="net.sourceforge.pmd.lang.rule.xpath.XPathRule">
         <description>
-            Getters y setters no deben contener lógica de negocio compleja
+            Getters y setters no deben contener lógica de negocio compleja. 
+            Se consideran getters: get*, is*, obtiene*, trae*, recupera*, dame*, es*, tiene*.
+            Se consideran setters: set*, cambia*, modifica*, asigna*, establece*, pon*.
         </description>
         <priority>3</priority>
         <properties>
             <property name="xpath">
                 <value>
 <![CDATA[
-//MethodDeclaration[starts-with(@Name, 'get') or starts-with(@Name, 'set') or starts-with(@Name, 'is')]
-  [count(Block/BlockStatement) > 2]
+//MethodDeclaration[
+  (starts-with(@Name, 'get') or starts-with(@Name, 'set') or starts-with(@Name, 'is') or 
+   starts-with(@Name, 'obtiene') or starts-with(@Name, 'trae') or starts-with(@Name, 'dame') or 
+   starts-with(@Name, 'recupera') or starts-with(@Name, 'cambia') or starts-with(@Name, 'modifica') or 
+   starts-with(@Name, 'asigna') or starts-with(@Name, 'establece') or starts-with(@Name, 'pon') or 
+   starts-with(@Name, 'es') or starts-with(@Name, 'tiene'))
+]
+  [count(descendant::ReturnStatement) + count(descendant::ExpressionStatement) > 2]
 ]]>
                 </value>
             </property>

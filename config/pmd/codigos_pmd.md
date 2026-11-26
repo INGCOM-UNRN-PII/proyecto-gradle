@@ -54,6 +54,7 @@ Este documento mapea las reglas estándar de PMD a códigos específicos del cur
 | 0xC015 | GenericsNaming | Convención para genéricos |
 | 0xC016 | IdenticalCatchBranches | Branches catch idénticos |
 | 0xC017 | LinguisticNaming | Nomenclatura lingüística |
+| 0xC017S | SpanishLinguisticNaming | Nomenclatura lingüística (español) |
 | 0xC018 | LocalVariableNamingConventions | Convención para variables locales |
 | 0xC019 | NoPackage | Código debe estar en un paquete |
 | 0xC020 | OnlyOneReturn | Solo un return por método |

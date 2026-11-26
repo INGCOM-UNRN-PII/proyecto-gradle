@@ -543,10 +543,13 @@ se resuelva de manera general en la clase base, sin duplicar código en las clas
 ## `0x2008` - Los métodos get/set no pueden ser usados para la lógica del problema
 
 Los getters/setters deben ser simples accesores. La lógica de negocio va en métodos específicos.
+Esta regla aplica tanto a los prefijos estándar (`get`, `set`, `is`) como a sus sinónimos en español:
+- **Getters**: `obtiene`, `trae`, `recupera`, `dame`, `es`, `tiene`.
+- **Setters**: `cambia`, `modifica`, `asigna`, `establece`, `pon`.
 
 **Incorrecto**:
 ```java
-public void setEdad(int edad) {
+public void cambiaEdad(int edad) {
     if (edad < 0 || edad > 150) {
         throw new IllegalArgumentException();
     }
@@ -558,13 +561,13 @@ public void setEdad(int edad) {
 
 **Correcto**:
 ```java
-public void setEdad(int edad) {
+public void cambiaEdad(int edad) {
     this.edad = edad;
 }
 
 public void actualizarEdad(int nuevaEdad) {
     validarEdad(nuevaEdad);
-    setEdad(nuevaEdad);
+    cambiaEdad(nuevaEdad);
     calcularCategoria();
     notificarObservadores();
 }
